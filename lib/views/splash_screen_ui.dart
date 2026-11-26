@@ -79,12 +79,17 @@ class _SplashScreenUIState extends State<SplashScreenUI> {
             Align(
               alignment: Alignment.bottomCenter,
               child: Padding(
-                padding: const EdgeInsets.only(bottom: 34),
+                padding: const EdgeInsets.fromLTRB(16, 0, 16, 34),
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
                     const Text(
                       '© 2026 RUN TRACKER',
+                      style: TextStyle(color: Colors.white70),
+                    ),
+                    const Text(
+                      'Created by Chadil Bumrungpong , ID : 6819110013',
+                      textAlign: TextAlign.center,
                       style: TextStyle(color: Colors.white70),
                     ),
                   ],
