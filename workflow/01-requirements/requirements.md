@@ -27,3 +27,4 @@ Source keys: **Brief** = Assignment 08 request; **Figma** = supplied Figma file 
 - List records newest first using `created_at`. Edits must not fabricate a new `created_at`.
 - Deleting the row and deleting an object cannot be one Supabase transaction. Delete the row first, then remove the object; surface/log cleanup failure for manual cleanup rather than claiming storage deletion succeeded.
 - The anonymous session is device-scoped. Reinstalling the app can create a new anonymous identity; account recovery is out of scope because the assignment has no login/account screen.
+- The visible empty-database mockup keeps the branded header and add button but leaves the list area blank. The implementation adds brief empty-state guidance as a small usability enhancement.

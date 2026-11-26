@@ -26,6 +26,6 @@ Use an untracked `supabase.local.json` containing only `SUPABASE_URL` and `SUPAB
 
 ## Remaining external validation
 
-- Exact colours and frame spacing still need comparison from an authenticated/visible Figma canvas. The local web build was visually smoke-checked, but the Figma board's visual canvas was gated behind sign-in.
+- The visible Figma canvas was manually compared with the app. The app matches the navy/pale-pink theme, logo, list cards, forms, and action colors. The app adds empty-state helper text that is not in the mockup. Figma layer/inspect controls remain gated behind sign-in.
 - Remote RLS and Storage policies need a disposable Supabase project for live verification. No project credentials were supplied with the ZIP, so the opt-in integration test remains skipped.
 - Android debug APK and Web builds pass. iOS was not built because this host is Windows and iOS builds require macOS/Xcode.

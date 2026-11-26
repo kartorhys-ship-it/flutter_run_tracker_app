@@ -42,7 +42,7 @@
 | Web build | Final | `flutter build web` | Web bundle builds | Passed: `build/web`; Flutter emitted an informational WASM dry-run notice |
 | Web visual smoke | Manual | Opened the local web-server build in an in-app browser | App renders the list screen and controls | Passed: Run Tracker header, supplied logo, temporary-demo notice, empty state, and add button rendered |
 | Supabase integration | Optional, planned | `flutter test test/supabase_service_integration_test.dart --dart-define-from-file=supabase.local.json` | Isolated authenticated CRUD and image lifecycle pass | Not run: no Supabase configuration supplied |
-| Figma visual comparison | Manual check | Compare reference frames and compact viewport | Match hierarchy, copy, assets, and controls | Not completed: the supplied Figma page exposed frame/layer names but gated the visual canvas behind sign-in |
+| Figma visual comparison | Manual visual review of the visible Figma canvas | Compared `SplashScreenUi`, empty/populated `ShowAllRunUi`, `AddRunUi`, and `UpdateDeleteRunUi` | Match hierarchy, copy, assets, and controls | Core hierarchy, navy app bars, pale pink background, supplied runner logo, alternating run cards, info indicators, FAB, camera placeholder, fields, and green/red actions align. The implementation adds two lines of empty-state guidance that are not shown in the mockup. Canvas was viewable; Figma's layer/inspect controls still prompt sign-up. |
 
 ### Follow-up fixes from final verification
 

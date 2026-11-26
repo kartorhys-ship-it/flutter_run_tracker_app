@@ -9,7 +9,7 @@ Assignment 08: `flutter_run_tracker_app`. The submission deliverable is a GitHub
 - Requirements are in [01-requirements/requirements.md](01-requirements/requirements.md), with sources and verification planned per case.
 - The supplied ZIP includes an existing Flutter implementation, tests, a SQL draft, and two run-tracker logo variants. That code predates this workflow; its starting checks will be recorded before changes.
 - The supplied ZIP also contains generated Flutter build/cache files and a Chrome profile under `.dart_tool/chrome-device`. Those are local state, not project resources; only reviewed source and image assets are candidates for the repository.
-- The Figma file's layer descriptions identify `SplashScreenUi`, `ShowAllRunUi`, `AddRunUi`, `UpdateDeleteRunUi`, table `run_tb`, and bucket `run_bk`. The browser view without the owner's sign-in exposes these descriptions but not the board's visual canvas. Visual comparison remains a manual check.
+- The Figma file identifies `SplashScreenUi`, `ShowAllRunUi`, `AddRunUi`, `UpdateDeleteRunUi`, table `run_tb`, and bucket `run_bk`. The visible canvas was manually reviewed; the screen hierarchy and controls align with the app, with extra empty-state guidance documented in [verification results](03-verification/results.md). Figma layer/inspect controls still require sign-in.
 
 ## Stages
 
