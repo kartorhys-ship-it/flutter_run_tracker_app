@@ -2,9 +2,9 @@
 
 ## Starting point
 
-The clean Flutter platform scaffold was generated with Flutter 3.47.0. The supplied ZIP's `lib/`, `test/`, `assets/`, and `supabase/schema.sql` are the reviewed starter implementation. Before adopting it, baseline scaffold checks passed; source-specific baseline checks are recorded separately before modifications.
+The clean Flutter platform scaffold was generated with Flutter 3.47.0 and committed with the workflow records as `7087d65`. The supplied ZIP's `lib/`, `test/`, `assets/`, and `supabase/schema.sql` are now integrated as the starter implementation. Before changing feature behavior, dependency resolution and analysis passed; 12 starter tests passed and 2 live Supabase tests skipped because no local configuration was supplied.
 
-## Planned parts
+## Implemented parts
 
 - App entry point: initialize Flutter; when both Supabase build values exist, initialize Supabase and restore or create an anonymous session; otherwise inject `MemoryRunService`.
 - Splash and list screens: show the supplied run logo, list newest-first records, support pull-to-refresh, loading/error/empty states, and navigate to add/edit screens.
@@ -24,7 +24,8 @@ The clean Flutter platform scaffold was generated with Flutter 3.47.0. The suppl
 
 Use an untracked `supabase.local.json` containing only `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY`, passed with `--dart-define-from-file=supabase.local.json`. Never put a service-role/secret key in a Flutter client or Git. Enable anonymous sign-in in Supabase Auth before running the remote app.
 
-## Decisions pending validation
+## Remaining external validation
 
-- Exact colours and frame spacing need comparison from an authenticated/visible Figma canvas; the starter uses a navy, green, and pale neutral theme.
-- Remote RLS and Storage policies need a disposable Supabase project for live verification. No project credentials were supplied with the ZIP.
+- Exact colours and frame spacing still need comparison from an authenticated/visible Figma canvas. The local web build was visually smoke-checked, but the Figma board's visual canvas was gated behind sign-in.
+- Remote RLS and Storage policies need a disposable Supabase project for live verification. No project credentials were supplied with the ZIP, so the opt-in integration test remains skipped.
+- Android debug APK and Web builds pass. iOS was not built because this host is Windows and iOS builds require macOS/Xcode.

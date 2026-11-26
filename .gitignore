@@ -24,6 +24,8 @@ migrate_working_dir/
 #.vscode/
 
 # Flutter/Dart/Pub related
+.env
+*.env
 **/doc/api/
 **/ios/Flutter/.last_build_id
 .dart_tool/
@@ -47,5 +49,4 @@ app.*.map.json
 # Widget Preview related
 .widget_preview/
 
-# Local Supabase project credentials (publishable key only; never commit secrets)
 /supabase.local.json
