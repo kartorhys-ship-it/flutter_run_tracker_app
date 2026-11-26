@@ -4,18 +4,22 @@ Assignment 08 · `flutter_run_tracker_app`
 
 แอป Flutter สำหรับบันทึกสถานที่วิ่ง ผู้ร่วมวิ่ง ระยะทางเป็นกิโลเมตร และรูปภาพประกอบได้ตามต้องการ รองรับดู เพิ่ม แก้ไข และลบบันทึก เชื่อม Supabase Database และ Storage เมื่อกำหนดค่าโปรเจ็กต์แล้ว
 
-## เริ่มใช้งาน
+## รันสำหรับตรวจงาน
 
 ต้องใช้ Flutter 3.47.0 / Dart 3.13.0 ขึ้นไป
 
 ```sh
 flutter pub get
-flutter run
+flutter run -d chrome --dart-define-from-file=supabase.review.json
 ```
 
-หากยังไม่ได้ตั้งค่า Supabase แอปจะเปิดในโหมดตัวอย่าง ข้อมูลจะอยู่ในหน่วยความจำและหายเมื่อปิดแอป
+ไฟล์ [supabase.review.json](supabase.review.json) มี Project URL และ Publishable Key สำหรับโปรเจ็กต์ตรวจงาน รันได้หลัง clone โดยไม่ต้องสร้าง Supabase project หรือขอรหัสฐานข้อมูล
 
-## ตั้งค่า Supabase
+เมื่อเปิดแอปครั้งแรก หน้าแรกจะแสดงว่า “ยังไม่มีบันทึกการวิ่ง” ให้กด **+** เพิ่มรายการและแนบรูป แล้วรีเฟรชเพื่อตรวจว่าข้อมูลยังอยู่ สามารถแตะรายการเพื่อแก้ไขหรือลบได้ แต่ละเบราว์เซอร์มีบัญชี anonymous ของตัวเองและเห็นเฉพาะรายการของบัญชีนั้น
+
+รันบน Android ได้ด้วย `flutter run --dart-define-from-file=supabase.review.json` เมื่อเปิด emulator หรือเชื่อมอุปกรณ์แล้ว หากต้องการลองโหมดตัวอย่างที่เก็บข้อมูลชั่วคราวในหน่วยความจำ ให้รัน `flutter run` โดยไม่ส่งไฟล์คอนฟิก
+
+## ใช้ Supabase โปรเจ็กต์ของตัวเอง
 
 1. สร้าง Supabase project และเปิด Anonymous sign-in ใน Auth
 2. นำ [supabase/schema.sql](supabase/schema.sql) ไปรันใน SQL Editor ของโปรเจ็กต์ หรือใช้ Supabase CLI

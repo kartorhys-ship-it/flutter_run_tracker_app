@@ -68,7 +68,7 @@ void main() {
         expect(updated.runWhere, '$marker-updated');
         expect(updated.runDistance, 2);
         expect(updated.imagePath, isNot(created.imagePath));
-        expect(await _imageStatus(created.imageUrl), isNot(200));
+        await _expectImageRemoved(client, created.imagePath);
         expect(await _imageStatus(updated.imageUrl), 200);
 
         await repository.deleteRunData(updated);
@@ -77,7 +77,7 @@ void main() {
               .where((run) => run.id == created.id),
           isEmpty,
         );
-        expect(await _imageStatus(updated.imageUrl), isNot(200));
+        await _expectImageRemoved(client, updated.imagePath);
       } finally {
         final leftoverRuns = (await repository.getRunData()).where(
           (run) => run.runWhere == marker || run.runWhere == '$marker-updated',
@@ -111,6 +111,15 @@ void main() {
         ? false
         : 'Pass a disposable Supabase config with --dart-define-from-file.',
   );
+}
+
+Future<void> _expectImageRemoved(SupabaseClient client, String path) async {
+  final separator = path.lastIndexOf('/');
+  final folder = path.substring(0, separator);
+  final name = path.substring(separator + 1);
+  // Previously signed URLs can still serve a cached response after deletion.
+  final objects = await client.storage.from('run_bk').list(path: folder);
+  expect(objects.map((object) => object.name), isNot(contains(name)));
 }
 
 Future<int> _imageStatus(String signedUrl) async {
