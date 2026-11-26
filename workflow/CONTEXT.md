@@ -20,5 +20,5 @@ Assignment 08: `flutter_run_tracker_app`. The submission deliverable is a GitHub
 ## Evidence rules
 
 - Keep Supabase credentials out of Git. The Flutter client receives only the project URL and publishable key through local `--dart-define-from-file` configuration.
-- The ZIP includes `supabase.local.json` with a publishable client key. It is now present locally and Git-ignored; it is not committed. Auth health is reachable, but anonymous sign-in has not been verified and the app currently falls back to demo mode. Remote database/storage checks remain unverified.
+- The Supabase project referenced by the ZIP had anonymous sign-in disabled. The assignment now uses a separate review project with anonymous sign-in enabled. A fresh clone passed the live database and Storage integration test using the committed `supabase.review.json`. Machine-local configuration stays Git-ignored.
 - Distinguish what was run locally from remote, device, and visual checks that remain planned or blocked.

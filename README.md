@@ -47,7 +47,7 @@ flutter run -d chrome --dart-define-from-file=supabase.review.json
 flutter analyze
 flutter test
 flutter build apk --debug
-flutter build web
+flutter build web --dart-define-from-file=supabase.review.json
 ```
 
 การทดสอบ Supabase จริงเป็นแบบ opt-in และควรใช้โปรเจ็กต์ทดสอบที่แยกไว้:
