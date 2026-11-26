@@ -27,5 +27,5 @@ Use an untracked `supabase.local.json` containing only `SUPABASE_URL` and `SUPAB
 ## Remaining external validation
 
 - The visible Figma canvas was manually compared with the app. The app matches the navy/pale-pink theme, logo, list cards, forms, and action colors. The app adds empty-state helper text that is not in the mockup. Figma layer/inspect controls remain gated behind sign-in.
-- Remote RLS and Storage policies need a disposable Supabase project for live verification. No project credentials were supplied with the ZIP, so the opt-in integration test remains skipped.
+- A publishable Supabase URL/key was supplied in the ZIP and copied into the Git-ignored local config. Auth health responds successfully, but the app currently falls back after startup auth; anonymous sign-in may be disabled or rejected. RLS/Storage policies and CRUD need verification against a disposable project, so the opt-in integration test remains skipped.
 - Android debug APK and Web builds pass. iOS was not built because this host is Windows and iOS builds require macOS/Xcode.
